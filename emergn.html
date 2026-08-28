@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>طوارئ - طريق التعافي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+body {
+    background-color: #2b0000;
+    background-image: radial-gradient(circle at 50% 0%, #590000 0%, #1a0000 100%);
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+}
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+.header i {
+    font-size: 60px;
+    color: #ff3333;
+    margin-bottom: 15px;
+    animation: pulseIcon 1.5s infinite;
+}
+.header h1 {
+    font-size: 36px;
+    font-weight: 900;
+    color: #ff4d4d;
+}
+.container {
+    background: rgba(40, 0, 0, 0.7);
+    border: 2px solid rgba(255, 77, 77, 0.3);
+    border-radius: 20px;
+    padding: 40px;
+    width: 100%;
+    max-width: 600px;
+    backdrop-filter: blur(10px);
+}
+.question-group {
+    margin-bottom: 30px;
+}
+.question-group label {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+.slider-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+input[type=range] {
+    flex: 1;
+    -webkit-appearance: none;
+    background: rgba(255, 255, 255, 0.2);
+    height: 10px;
+    border-radius: 5px;
+    outline: none;
+}
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 25px;
+    height: 25px;
+    background: #ff4d4d;
+    border-radius: 50%;
+    cursor: pointer;
+}
+.range-value {
+    font-size: 24px;
+    font-weight: 900;
+    color: #ff4d4d;
+    width: 30px;
+    text-align: center;
+}
+select {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid #ff4d4d;
+    color: white;
+    border-radius: 10px;
+    outline: none;
+}
+select option {
+    background: #2b0000;
+}
+.eval-btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 22px;
+    font-weight: 700;
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.eval-btn:hover {
+    background: #ff1a1a;
+}
+#result-area {
+    margin-top: 30px;
+    display: none;
+}
+.tips-box {
+    background: rgba(0, 255, 0, 0.1);
+    border: 1px solid #00ff00;
+    padding: 20px;
+    border-radius: 10px;
+}
+.tips-box h3 {
+    color: #4dff4d;
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+.tips-box ul {
+    list-style-position: inside;
+    font-size: 18px;
+    line-height: 1.8;
+}
+.huge-emergency-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    background: #ff0000;
+    color: white;
+    text-decoration: none;
+    padding: 40px 20px;
+    border-radius: 20px;
+    border: 5px solid #ffb3b3;
+    font-size: 35px;
+    font-weight: 900;
+    text-align: center;
+    box-shadow: 0 0 50px rgba(255, 0, 0, 0.8);
+    animation: pulse 1s infinite;
+    cursor: pointer;
+}
+.huge-emergency-btn i {
+    font-size: 60px;
+    margin-bottom: 15px;
+}
+.huge-emergency-btn span {
+    font-size: 50px;
+    display: block;
+    letter-spacing: 5px;
+}
+.footer-note {
+    margin-top: 50px;
+    text-align: center;
+    font-size: 16px;
+    color: #ff9999;
+    background: rgba(255, 0, 0, 0.1);
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 77, 77, 0.3);
+    max-width: 600px;
+}
+.back-btn {
+    display: inline-block;
+    margin-top: 20px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    border-bottom: 1px solid #fff;
+    padding-bottom: 3px;
+}
+.creator-text {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.2);
+    letter-spacing: 1px;
+    margin-top: auto;
+    padding-top: 40px;
+}
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 30px rgba(255, 0, 0, 0.6); }
+    50% { transform: scale(1.02); box-shadow: 0 0 60px rgba(255, 0, 0, 1); }
+    100% { transform: scale(1); box-shadow: 0 0 30px rgba(255, 0, 0, 0.6); }
+}
+@keyframes pulseIcon {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <i class="fas fa-exclamation-triangle"></i>
+    <h1>حالة طوارئ</h1>
+</div>
+
+<div class="container" id="form-container">
+    <div class="question-group">
+        <label>كم هي نسبة إرادتك (رغبتك) للمخدرات الآن؟</label>
+        <div class="slider-container">
+            <input type="range" id="craving" min="1" max="10" value="1" oninput="document.getElementById('craving-val').innerText = this.value">
+            <span class="range-value" id="craving-val">1</span>
+        </div>
+    </div>
+
+    <div class="question-group">
+        <label>هل توجد نية لإيذاء النفس أو الآخرين؟</label>
+        <select id="harm-intent">
+            <option value="none">لا توجد أي نية للأذى</option>
+            <option value="self">نعم، يوجد تفكير في إيذاء النفس أو الانتحار</option>
+            <option value="others">نعم، يوجد تفكير في إيذاء الآخرين</option>
+        </select>
+    </div>
+
+    <button class="eval-btn" onclick="evaluateEmergency()">تقييم الحالة الآن</button>
+
+    <div id="result-area"></div>
+</div>
+
+<div class="footer-note">
+    <i class="fas fa-info-circle"></i> ملحوظة: إذا كان الخطر شديداً أو الرغبة، لا تتردد في طلب المساعدة أبداً.
+</div>
+
+<a href="index.html" class="back-btn"><i class="fas fa-arrow-right"></i> العودة للرئيسية</a>
+
+<div class="creator-text">This page was made by George Emad</div>
+
+<script>
+function evaluateEmergency() {
+    const craving = parseInt(document.getElementById('craving').value);
+    const intent = document.getElementById('harm-intent').value;
+    const resultArea = document.getElementById('result-area');
+    
+    resultArea.style.display = 'block';
+    resultArea.innerHTML = '';
+
+    if (craving >= 5 && intent !== 'none') {
+        if (intent === 'others') {
+            resultArea.innerHTML = `
+                <a href="tel:122" class="huge-emergency-btn">
+                    <i class="fas fa-shield-alt"></i>
+                    الشرطة
+                    <span>122</span>
+                    <div style="font-size:20px; font-weight:normal; margin-top:10px;">اضغط هنا للاتصال فوراً</div>
+                </a>
+            `;
+        } else if (intent === 'self') {
+            resultArea.innerHTML = `
+                <a href="tel:16023" class="huge-emergency-btn">
+                    <i class="fas fa-phone-volume"></i>
+                    الخط الساخن لعلاج الإدمان
+                    <span>16023</span>
+                    <div style="font-size:20px; font-weight:normal; margin-top:10px;">اضغط هنا لطلب المساعدة فوراً</div>
+                </a>
+            `;
+        }
+    } else {
+        resultArea.innerHTML = `
+            <div class="tips-box">
+                <h3><i class="fas fa-check-circle"></i> أنت أقوى من الرغبة، اتبع الآتي:</h3>
+                <ul>
+                    <li>غادر المكان الذي تشعر فيه بالرغبة فوراً.</li>
+                    <li>تحدث مع شخص تثق به أو مشرف التعافي الخاص بك.</li>
+                    <li>خذ حماماً بارداً لتغيير حالتك الجسدية والذهنية.</li>
+                    <li>تذكر حجم المعاناة السابقة وقارنها بحريتك الآن.</li>
+                    <li>مارس تنفساً عميقاً (شهيق 4 ثوانٍ، كتم 4 ثوانٍ، زفير 4 ثوانٍ).</li>
+                </ul>
+            </div>
+        `;
+    }
+}
+</script>
+
+</body>
+</html>

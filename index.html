@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>طريق التعافي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+body {
+    background-color: #0b1c14;
+    background-image: radial-gradient(circle at 50% 0%, #153826 0%, #0b1c14 60%);
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: rgba(11, 28, 20, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #a3e635;
+}
+.logo span {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 400;
+    display: block;
+}
+nav {
+    display: flex;
+    gap: 30px;
+}
+nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+nav a:hover, nav a.active {
+    color: #a3e635;
+    border-bottom: 2px solid #a3e635;
+    padding-bottom: 5px;
+}
+.menu-btn {
+    font-size: 24px;
+    cursor: pointer;
+}
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 50px;
+    margin-top: 20px;
+}
+.hero-text h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+.hero-text p {
+    font-size: 20px;
+    color: #d1d5db;
+}
+.emergency-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.emergency-btn {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ff1a1a 0%, #990000 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    color: white;
+    box-shadow: 0 0 40px rgba(255, 0, 0, 0.6);
+    border: 5px solid rgba(255, 255, 255, 0.2);
+    transition: 0.3s;
+}
+.emergency-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 60px rgba(255, 0, 0, 0.8);
+}
+.emergency-btn i {
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+.emergency-btn span {
+    font-size: 28px;
+    font-weight: 700;
+}
+.emergency-btn small {
+    font-size: 12px;
+}
+.main-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    padding: 0 50px;
+}
+.glass-card {
+    background: rgba(25, 59, 41, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 25px;
+    backdrop-filter: blur(10px);
+}
+.counter-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+.counter-boxes {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+.time-box {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 20px 10px;
+    border-radius: 10px;
+    text-align: center;
+}
+.time-box span {
+    display: block;
+    font-size: 40px;
+    font-weight: 700;
+    color: #a3e635;
+}
+.time-box small {
+    font-size: 16px;
+    color: #9ca3af;
+}
+.quote-card h3 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #a3e635;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.quote-card p {
+    font-size: 22px;
+    line-height: 1.6;
+}
+.tools-section {
+    padding: 30px 50px;
+}
+.tools-section h2 {
+    margin-bottom: 20px;
+}
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+}
+.tool-card {
+    background: rgba(25, 59, 41, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.tool-card:hover, .tool-card.active {
+    background: rgba(34, 84, 58, 0.8);
+    border-color: #a3e635;
+    box-shadow: 0 0 15px rgba(163, 230, 53, 0.2);
+}
+.tool-card i {
+    font-size: 30px;
+    color: #a3e635;
+    margin-bottom: 15px;
+}
+.tool-card h4 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+.tool-card p {
+    font-size: 12px;
+    color: #9ca3af;
+}
+.progress-section {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+    padding: 0 50px 50px 50px;
+}
+.circular-progress {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: conic-gradient(#a3e635 var(--progress), rgba(255,255,255,0.1) 0deg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+}
+.inner-circle {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background: #112d1f;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.inner-circle span {
+    font-size: 40px;
+    font-weight: 700;
+    color: #a3e635;
+}
+.stats-grid {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+}
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 10px;
+}
+.stat-row:last-child {
+    border-bottom: none;
+}
+.stat-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+}
+.stat-value {
+    font-size: 20px;
+    font-weight: 700;
+}
+.stat-value.red {
+    color: #ff4d4d;
+}
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.modal-content {
+    background: #153826;
+    border: 1px solid #a3e635;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+}
+.modal-content h2 {
+    margin-bottom: 20px;
+    color: #a3e635;
+}
+.modal-btns {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+}
+.btn {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.btn-success { background: #a3e635; color: #0b1c14; }
+.btn-danger { background: #ff4d4d; color: white; }
+.btn-close { background: #4b5563; color: white; margin-top: 20px; }
+.badges-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+.badge-item {
+    background: rgba(0,0,0,0.3);
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.1);
+    opacity: 0.5;
+}
+.badge-item.achieved {
+    opacity: 1;
+    border-color: #a3e635;
+    background: rgba(163, 230, 53, 0.1);
+}
+.badge-item i {
+    font-size: 30px;
+    margin-bottom: 10px;
+    color: #ffd700;
+}
+footer {
+    text-align: center;
+    padding: 10px;
+    margin-top: auto;
+}
+.creator-text {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.3);
+    letter-spacing: 1px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="menu-btn"><i class="fas fa-bars"></i></div>
+    <nav>
+        <a href="#" class="active">الرئيسية</a>
+        <a href="#">تقدّمك</a>
+        <a href="#">نصائح يومية</a>
+        <a href="#">دعم متخصص</a>
+        <a href="#">المجتمع</a>
+    </nav>
+    <div class="logo">
+        <i class="fas fa-leaf"></i>
+        <div>
+            طريق التعافي
+            <span>أنت أقوى من الإدمان</span>
+        </div>
+    </div>
+</header>
+
+<div class="hero">
+    <div class="emergency-container">
+        <a href="emergn.html" class="emergency-btn">
+            <i class="fas fa-phone-alt"></i>
+            <span>طوارئ</span>
+            <small>اضغط للمساعدة الفورية</small>
+        </a>
+    </div>
+    <div class="hero-text">
+        <h1>رحلتك نحو حياة<br>خالية من الإدمان</h1>
+        <p>كل يوم هو خطوة جديدة نحو<br>حياة أفضل ومستقبل أكثر إشراقاً</p>
+    </div>
+</div>
+
+<div class="main-grid">
+    <div class="glass-card">
+        <div class="counter-header">
+            <i class="far fa-calendar-alt"></i> عداد التعافي
+        </div>
+        <div class="counter-boxes">
+            <div class="time-box">
+                <span id="c-days">0</span>
+                <small>يوم</small>
+            </div>
+            <div class="time-box">
+                <span id="c-hours">0</span>
+                <small>ساعة</small>
+            </div>
+            <div class="time-box">
+                <span id="c-minutes">0</span>
+                <small>دقيقة</small>
+            </div>
+            <div class="time-box">
+                <span id="c-seconds">0</span>
+                <small>ثانية</small>
+            </div>
+        </div>
+    </div>
+    <div class="glass-card quote-card">
+        <h3><i class="fas fa-quote-right"></i> رسالة اليوم</h3>
+        <p>أنت لست وحدك في هذه الرحلة، كل خطوة صغيرة تقربك من الحياة التي تستحقها.</p>
+    </div>
+</div>
+
+<div class="tools-section">
+    <h2>أدواتك</h2>
+    <div class="tools-grid">
+        <div class="tool-card">
+            <i class="fas fa-headset"></i>
+            <h4>دعم متخصص</h4>
+            <p>تحدث مع مختصين</p>
+        </div>
+        <div class="tool-card">
+            <i class="fas fa-users"></i>
+            <h4>مجتمع التعافي</h4>
+            <p>تواصل ودعم متبادل</p>
+        </div>
+        <div class="tool-card">
+            <i class="far fa-lightbulb"></i>
+            <h4>نصائح يومية</h4>
+            <p>نصائح وإرشادات مفيدة</p>
+        </div>
+        <div class="tool-card active">
+            <i class="fas fa-chart-line"></i>
+            <h4>تقدّمك</h4>
+            <p>عرض تفاصيل تعافيك</p>
+        </div>
+        <div class="tool-card" onclick="openBadges()">
+            <i class="fas fa-bullseye"></i>
+            <h4>أهدافي</h4>
+            <p>تحديد ومتابعة أهدافك</p>
+        </div>
+    </div>
+</div>
+
+<div class="progress-section">
+    <div class="glass-card stats-grid">
+        <h3 style="text-align: center; margin-bottom: 10px;">تفاصيل تقدمك</h3>
+        <div class="stat-row">
+            <div class="stat-title"><i class="far fa-calendar-check"></i> إجمالي الأيام النظيفة</div>
+            <div class="stat-value" id="total-days">0 يوم</div>
+        </div>
+        <div class="stat-row">
+            <div class="stat-title"><i class="far fa-calendar-times"></i> عدد الانتكاسات</div>
+            <div class="stat-value red" id="relapse-count">0 مرة</div>
+        </div>
+        <div class="stat-row">
+            <div class="stat-title"><i class="far fa-clock"></i> آخر انتكاسة</div>
+            <div class="stat-value" id="last-relapse">لا يوجد</div>
+        </div>
+        <div class="stat-row">
+            <div class="stat-title"><i class="far fa-star"></i> أفضل فترة</div>
+            <div class="stat-value" id="best-streak">0 يوم</div>
+        </div>
+    </div>
+    <div class="glass-card" style="display: flex; flex-direction: column; align-items: center;">
+        <h3 style="margin-bottom: 20px;">نسبة النجاح هذا الأسبوع</h3>
+        <div class="circular-progress" id="weekly-progress">
+            <div class="inner-circle">
+                <p style="font-size: 14px; color: #9ca3af;">التقدم العام</p>
+                <span id="weekly-percent">100%</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="dailyModal" class="modal">
+    <div class="modal-content">
+        <h2>المتابعة اليومية</h2>
+        <p>هل حافظت على تعافيك خلال الـ 24 ساعة الماضية؟</p>
+        <div class="modal-btns">
+            <button class="btn btn-success" onclick="recordDaily(false)">نعم، أنا صامد</button>
+            <button class="btn btn-danger" onclick="recordDaily(true)">لا، حدثت انتكاسة</button>
+        </div>
+    </div>
+</div>
+
+<div id="badgesModal" class="modal">
+    <div class="modal-content">
+        <h2>الأوسمة القادمة</h2>
+        <div class="badges-grid" id="badges-container"></div>
+        <button class="btn btn-close" onclick="document.getElementById('badgesModal').style.display='none'">إغلاق</button>
+    </div>
+</div>
+
+<footer>
+    <div class="creator-text">This page was made by George Emad</div>
+</footer>
+
+<script>
+const ls = window.localStorage;
+
+function initApp() {
+    if (!ls.getItem('recoveryData')) {
+        const initialData = {
+            startTime: Date.now(),
+            lastCheckIn: Date.now(),
+            relapses: [],
+            bestStreak: 0
+        };
+        ls.setItem('recoveryData', JSON.stringify(initialData));
+    }
+    updateDisplay();
+    setInterval(updateCounter, 1000);
+    checkDailyNotification();
+}
+
+function updateCounter() {
+    const data = JSON.parse(ls.getItem('recoveryData'));
+    const diff = Date.now() - data.startTime;
+    
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const m = Math.floor((diff / 1000 / 60)) % 60;
+    const s = Math.floor((diff / 1000)) % 60;
+
+    document.getElementById('c-days').innerText = d;
+    document.getElementById('c-hours').innerText = h;
+    document.getElementById('c-minutes').innerText = m;
+    document.getElementById('c-seconds').innerText = s;
+}
+
+function updateDisplay() {
+    const data = JSON.parse(ls.getItem('recoveryData'));
+    const currentStreakDays = Math.floor((Date.now() - data.startTime) / (1000 * 60 * 60 * 24));
+    
+    document.getElementById('total-days').innerText = `${currentStreakDays} يوم`;
+    document.getElementById('relapse-count').innerText = `${data.relapses.length} مرة`;
+    document.getElementById('best-streak').innerText = `${Math.max(data.bestStreak, currentStreakDays)} يوم`;
+
+    if (data.relapses.length > 0) {
+        const lastR = data.relapses[data.relapses.length - 1];
+        const daysSinceLast = Math.floor((Date.now() - lastR) / (1000 * 60 * 60 * 24));
+        document.getElementById('last-relapse').innerText = `منذ ${daysSinceLast} يوم`;
+    }
+
+    calculateWeeklyPercentage(data.relapses);
+}
+
+function calculateWeeklyPercentage(relapses) {
+    const oneWeekAgo = Date.now() - (7 * 24 * 60 * 60 * 1000);
+    const recentRelapses = relapses.filter(r => r > oneWeekAgo).length;
+    const cappedRelapses = Math.min(recentRelapses, 7);
+    const percentage = Math.round(((7 - cappedRelapses) / 7) * 100);
+    
+    document.getElementById('weekly-percent').innerText = `${percentage}%`;
+    document.getElementById('weekly-progress').style.setProperty('--progress', `${percentage * 3.6}deg`);
+}
+
+function checkDailyNotification() {
+    const data = JSON.parse(ls.getItem('recoveryData'));
+    const timeSinceLastCheck = Date.now() - data.lastCheckIn;
+    
+    if (timeSinceLastCheck >= 24 * 60 * 60 * 1000) {
+        document.getElementById('dailyModal').style.display = 'flex';
+    }
+}
+
+function recordDaily(hasRelapsed) {
+    const data = JSON.parse(ls.getItem('recoveryData'));
+    data.lastCheckIn = Date.now();
+
+    if (hasRelapsed) {
+        const currentStreakDays = Math.floor((Date.now() - data.startTime) / (1000 * 60 * 60 * 24));
+        if (currentStreakDays > data.bestStreak) {
+            data.bestStreak = currentStreakDays;
+        }
+        data.relapses.push(Date.now());
+        data.startTime = Date.now(); 
+    }
+
+    ls.setItem('recoveryData', JSON.stringify(data));
+    document.getElementById('dailyModal').style.display = 'none';
+    updateDisplay();
+    updateCounter();
+}
+
+function openBadges() {
+    const data = JSON.parse(ls.getItem('recoveryData'));
+    const d = Math.floor((Date.now() - data.startTime) / (1000 * 60 * 60 * 24));
+    
+    const badgeLevels = [21, 50, 100, 150, 200, 365];
+    const container = document.getElementById('badges-container');
+    container.innerHTML = '';
+
+    badgeLevels.forEach(level => {
+        const achieved = d >= level;
+        container.innerHTML += `
+            <div class="badge-item ${achieved ? 'achieved' : ''}">
+                <i class="fas fa-medal"></i>
+                <div>وسام ${level} يوم</div>
+            </div>
+        `;
+    });
+
+    document.getElementById('badgesModal').style.display = 'flex';
+}
+
+initApp();
+</script>
+</body>
+</html>
